@@ -4,3 +4,8 @@ plotly
 numpy
 requests
 python-dotenv
+python-pptx
+kaleido
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
