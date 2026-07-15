@@ -40,3 +40,6 @@ Thumbs.db
 # Environment variables
 .env
 .env.local
+
+# Downloaded public datasets
+data/raw/estat/
