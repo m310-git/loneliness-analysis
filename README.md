@@ -41,16 +41,39 @@ streamlit run app.py
 
 ## データ取得方法
 
-### 方法1：e-StatからCSVを手動ダウンロード（推奨）
-1. https://www.e-stat.go.jp/stat-search/files?toukei=00000004 にアクセス
-2. 「人々のつながりに関する基礎調査」の令和3年〜令和6年のCSVをダウンロード
-3. `data/raw/` ディレクトリに配置
-4. ファイル名に年度を含める（例: `r6_kodoku.csv`）
+### e-Stat APIを使用（推奨）
+「人々のつながりに関する基礎調査」は統計データAPIではなく、データカタログAPIで
+Excelファイルとして公開されています。
 
-### 方法2：e-Stat APIを使用
-1. https://www.e-stat.go.jp/api/ でアプリIDを取得
+1. https://www.e-stat.go.jp/api/api-info/api-guide でアプリケーションIDを取得
 2. `.env.example` を `.env` にコピーし、`ESTAT_APP_ID` を設定
-3. `python scripts/download_data.py` を実行
+3. ダウンロード対象を確認
+
+```bash
+python -m scripts.download_data --list-only
+```
+
+4. 全年度・全カテゴリを取得
+
+```bash
+python -m scripts.download_data
+```
+
+取得ファイルは `data/raw/estat/{調査年}/`、出典情報とSHA-256は
+`data/raw/estat/manifest.json` に保存されます。年度・カテゴリを限定する場合：
+
+```bash
+python -m scripts.download_data \
+  --years 2021 2022 2023 2024 2025 \
+  --categories loneliness social-interaction
+```
+
+カテゴリは `loneliness`、`social-interaction`、`social-participation`、`support`
+を指定できます。
+
+### e-Statから手動ダウンロード
+https://www.e-stat.go.jp/stat-search/files?toukei=00000004 からExcelファイルを
+ダウンロードし、`data/raw/` に配置することもできます。
 
 ## プロジェクト構成
 

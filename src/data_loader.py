@@ -1,6 +1,7 @@
-import os
 import pandas as pd
 from pathlib import Path
+
+from src.estat_client import EstatClient
 
 # プロジェクトルートのパスを取得
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -59,22 +60,4 @@ def load_estat_api(stats_data_id, app_id=None):
     e-Stat APIを使用してデータを取得する
     app_idが未指定の場合は環境変数 ESTAT_APP_ID を参照する
     """
-    import requests
-    
-    if app_id is None:
-        app_id = os.environ.get("ESTAT_APP_ID")
-    
-    if not app_id:
-        raise ValueError("e-Stat APIのapp_idが必要です。環境変数 ESTAT_APP_ID を設定するか、引数で指定してください。")
-    
-    base_url = "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData"
-    params = {
-        "appId": app_id,
-        "statsDataId": stats_data_id,
-        "metaGetFlg": "Y",
-        "sectionHeaderFlg": "1"
-    }
-    
-    response = requests.get(base_url, params=params, timeout=30)
-    response.raise_for_status()
-    return response.json()
+    return EstatClient(app_id=app_id).get_stats_data(stats_data_id)
