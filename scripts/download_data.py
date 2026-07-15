@@ -84,7 +84,10 @@ def main():
             )
             status = "保存" if downloaded else "既存"
             print(f"{status}: {path}")
-            manifest_resources.append(resource.manifest_entry(path, sha256))
+            local_path = path.relative_to(args.output_dir)
+            manifest_resources.append(
+                resource.manifest_entry(local_path, sha256)
+            )
 
         manifest = {
             "statistics_code": "00000004",
