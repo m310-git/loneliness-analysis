@@ -6,11 +6,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# プロジェクトルートをPythonパスに追加
-project_root = Path(__file__).parent.parent
-sys.path.insert(0, str(project_root))
-
 from src.estat_client import CATEGORY_LABELS, EstatAPIError, EstatClient
+
+
+PROJECT_ROOT = Path(__file__).parent.parent
 
 
 def build_parser():
@@ -32,7 +31,7 @@ def build_parser():
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=project_root / "data" / "raw" / "estat",
+        default=PROJECT_ROOT / "data" / "raw" / "estat",
         help="保存先ディレクトリ",
     )
     parser.add_argument(
@@ -49,7 +48,7 @@ def build_parser():
 
 
 def main():
-    load_dotenv(project_root / ".env")
+    load_dotenv(PROJECT_ROOT / ".env")
     args = build_parser().parse_args()
     categories = (
         [CATEGORY_LABELS[category] for category in args.categories]

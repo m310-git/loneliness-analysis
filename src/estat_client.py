@@ -76,7 +76,12 @@ class EstatClient:
         )
         return {"GET_STATS_DATA": root}
 
-    def list_connections_resources(self, years=None, categories=None, limit=100):
+    def list_connections_resources(
+        self,
+        years=None,
+        categories=None,
+        limit=100,
+    ):
         selected_years = set(years) if years else None
         selected_categories = set(categories) if categories else None
         resources = []
@@ -102,13 +107,18 @@ class EstatClient:
                 resources.extend(self._parse_catalog_entry(entry))
 
             result_info = catalog.get("RESULT_INF", {})
-            if not isinstance(result_info, dict) or "NEXT_KEY" not in result_info:
+            if (
+                not isinstance(result_info, dict)
+                or "NEXT_KEY" not in result_info
+            ):
                 break
             start_position = int(result_info["NEXT_KEY"])
 
         if selected_years is not None:
             resources = [
-                resource for resource in resources if resource.year in selected_years
+                resource
+                for resource in resources
+                if resource.year in selected_years
             ]
         if selected_categories is not None:
             resources = [
@@ -118,7 +128,8 @@ class EstatClient:
             ]
 
         category_order = {
-            label: index for index, label in enumerate(CATEGORY_LABELS.values())
+            label: index
+            for index, label in enumerate(CATEGORY_LABELS.values())
         }
         return sorted(
             resources,
@@ -149,7 +160,10 @@ class EstatClient:
             resource.data_format,
         )
         reiwa_year = resource.year - 2018
-        category_slug = CATEGORY_SLUGS.get(resource.category, resource.resource_id)
+        category_slug = CATEGORY_SLUGS.get(
+            resource.category,
+            resource.resource_id,
+        )
         year_dir = Path(output_dir) / str(resource.year)
         year_dir.mkdir(parents=True, exist_ok=True)
         target = year_dir / f"r{reiwa_year}_{category_slug}{suffix}"
@@ -252,7 +266,11 @@ class EstatClient:
 
     @staticmethod
     def _download_suffix(content_disposition, data_format):
-        match = re.search(r"filename\*=UTF-8''([^;]+)", content_disposition, re.I)
+        match = re.search(
+            r"filename\*=UTF-8''([^;]+)",
+            content_disposition,
+            re.I,
+        )
         if match:
             suffix = Path(unquote(match.group(1))).suffix.lower()
             if suffix in {".xls", ".xlsx", ".csv", ".pdf"}:

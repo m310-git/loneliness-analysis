@@ -50,20 +50,20 @@ Excelファイルとして公開されています。
 3. ダウンロード対象を確認
 
 ```bash
-python scripts/download_data.py --list-only
+python -m scripts.download_data --list-only
 ```
 
 4. 全年度・全カテゴリを取得
 
 ```bash
-python scripts/download_data.py
+python -m scripts.download_data
 ```
 
 取得ファイルは `data/raw/estat/{調査年}/`、出典情報とSHA-256は
 `data/raw/estat/manifest.json` に保存されます。年度・カテゴリを限定する場合：
 
 ```bash
-python scripts/download_data.py \
+python -m scripts.download_data \
   --years 2021 2022 2023 2024 2025 \
   --categories loneliness social-interaction
 ```
