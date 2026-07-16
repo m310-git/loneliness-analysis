@@ -47,3 +47,6 @@ token.json
 
 # Downloaded public datasets
 data/raw/estat/
+
+# Generated output files
+data/processed/
