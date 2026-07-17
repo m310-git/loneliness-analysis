@@ -8,7 +8,6 @@ from dotenv import load_dotenv
 
 from src.estat_client import CATEGORY_LABELS, EstatAPIError, EstatClient
 
-
 PROJECT_ROOT = Path(__file__).parent.parent
 
 

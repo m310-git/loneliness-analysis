@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# 日本語（全角）を多用するため行長チェックは無効化
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# スクリプトは sys.path 追加・load_dotenv の後に import するため E402 を許容
+"scripts/*.py" = ["E402"]

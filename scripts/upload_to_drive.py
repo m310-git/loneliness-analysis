@@ -6,12 +6,11 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
+from google.auth.transport.requests import Request as GoogleAuthRequest
+from google.oauth2 import service_account
+from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
-from google.oauth2 import service_account
-from google.auth.transport.requests import Request as GoogleAuthRequest
-from google_auth_oauthlib.flow import InstalledAppFlow
-
 
 SCOPES = ["https://www.googleapis.com/auth/drive"]
 

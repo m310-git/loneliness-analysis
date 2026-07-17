@@ -9,7 +9,6 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-
 API_BASE_URL = "https://api.e-stat.go.jp/rest/3.0/app/json"
 CONNECTIONS_STAT_CODE = "00000004"
 CATEGORY_LABELS = {
