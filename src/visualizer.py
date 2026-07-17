@@ -1,8 +1,11 @@
+import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
 
-def plot_time_series(df, x_col, y_col, title):
+def plot_time_series(
+    df: pd.DataFrame, x_col: str, y_col: str, title: str
+) -> go.Figure:
     """
     時系列折れ線グラフを作成する
     """
@@ -11,7 +14,13 @@ def plot_time_series(df, x_col, y_col, title):
     return fig
 
 
-def plot_bar_chart(df, x_col, y_col, title, color_col=None):
+def plot_bar_chart(
+    df: pd.DataFrame,
+    x_col: str,
+    y_col: str,
+    title: str,
+    color_col: str | None = None,
+) -> go.Figure:
     """
     棒グラフを作成する
     """
@@ -22,7 +31,9 @@ def plot_bar_chart(df, x_col, y_col, title, color_col=None):
     return fig
 
 
-def plot_heatmap(df, x_col, y_col, z_col, title):
+def plot_heatmap(
+    df: pd.DataFrame, x_col: str, y_col: str, z_col: str, title: str
+) -> go.Figure:
     """
     ヒートマップを作成する
     """

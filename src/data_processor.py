@@ -1,7 +1,7 @@
 import pandas as pd
 
 
-def clean_data(df):
+def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     """
     e-Statから抽出した孤独感割合データのクリーニングを行う
     - 列名の前後の空白を除去
@@ -32,7 +32,9 @@ def clean_data(df):
     return cleaned.reset_index(drop=True)
 
 
-def split_overall_and_age(df):
+def split_overall_and_age(
+    df: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     全体行（年齢階級=全体）と年齢階級別行を分割して返す
 
